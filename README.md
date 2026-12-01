@@ -1,6 +1,6 @@
 # salimelbaye.com
 
-Personal site of Salim Elbaye — software engineer, SaaS founder, AI automation developer.
+Personal site of Salim Elbaye — independent mobile app developer and founder of DawnSpar.
 
 ## Stack
 
@@ -28,7 +28,7 @@ that removal.
 
 | What | Where |
 | --- | --- |
-| All copy, projects, stats, timeline, posts | `src/lib/site.ts` |
+| All copy, apps, journey, languages, toolbox | `src/lib/site.ts` |
 | Structured data (JSON-LD) | `src/lib/schema.ts` |
 | Colours, type scale, shadows | `tailwind.config.ts` |
 | Base styles and component classes | `src/app/globals.css` |
@@ -45,7 +45,6 @@ Everything on salimelbaye.com is served from the root; there is no locale or
 | URL | Served by |
 | --- | --- |
 | `/` | this app (`src/app/(site)/page.tsx`) |
-| `/home-workout-privacy-policy` | this app, registered in Google Play |
 | `/boxing-coach-privacy/` | Worker `boxing-coach-privacy-router` (`Projects/boxing-coach-privacy`) |
 | `/boxer-ai-privacy/` | Worker `boxer-ai-privacy` (`Projects/boxer-ai-privacy`) |
 | `/app-ads.txt` | `public/app-ads.txt`, static asset, `text/plain` |
@@ -70,14 +69,13 @@ Roll back with `npx wrangler rollback <version-id>`
 
 ## Notes on the design
 
-The signature element is the world dot-map in the Google Maps Data Platform card
-(`src/components/shared/world-dot-map.tsx`). It renders on the server from the
-polygons in `geo.ts`, so it ships as static SVG: no client JS, no layout shift.
-The dot scatter is deterministic rather than random so the server and client
-markup always match.
+The signature element is the laptop in the hero (`src/components/shared/laptop.tsx`).
+Its screen is live DOM, not a screenshot (`src/components/shared/dashboard.tsx`): it
+renders on the server, reads the two app rows from `site.ts`, and scales from a single
+container unit, so it stays sharp at any size and cannot drift from the page content.
 
-Motion is deliberately restrained — one scroll reveal, one counter, one ripple on
-the map pins. Everything respects `prefers-reduced-motion`.
+Motion is deliberately restrained — one scroll reveal and a terminal caret on the
+laptop screen. Everything respects `prefers-reduced-motion`.
 
 ---
 

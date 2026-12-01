@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { apps, nav, site } from '@/lib/site';
+import { nav, privacyPolicies, site } from '@/lib/site';
 import { Logo } from '@/components/layout/logo';
 
 export function Footer() {
@@ -14,7 +14,7 @@ export function Footer() {
             </span>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-5">
-            {nav.slice(1).map((item) => (
+            {nav.map((item) => (
               <Link key={item.href} href={item.href} className="text-[13px] text-ink-muted transition-colors hover:text-ink">
                 {item.label}
               </Link>
@@ -24,9 +24,9 @@ export function Footer() {
         {/* Plain <a>: two of these pages are served by separate Workers. */}
         <nav aria-label="Privacy policies" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
           <span className="text-ink-dim">Privacy policies</span>
-          {apps.map((a) => (
-            <a key={a.privacyUrl} href={a.privacyUrl} className="text-ink-muted transition-colors hover:text-ink">
-              {a.name}
+          {privacyPolicies.map((p) => (
+            <a key={p.url} href={p.url} className="text-ink-muted transition-colors hover:text-ink">
+              {p.name}
             </a>
           ))}
         </nav>

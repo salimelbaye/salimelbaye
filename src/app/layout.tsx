@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     'Salim Elbaye',
-    'software engineer',
-    'SaaS founder',
-    'AI automation developer',
-    'browser extensions',
-    'data platform',
-    'Next.js developer',
+    'mobile app developer',
+    'DawnSpar founder',
+    'AI-assisted development',
+    'cybersecurity',
+    'Boxer AI',
+    'Boxing Coach: Home Training',
   ],
   // Static files in /public.
   icons: {

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Clock, Download, Github, Globe, Linkedin, Mail } from 'lucide-react';
-import { site, currentlyBuilding } from '@/lib/site';
+import { ArrowRight, ArrowUpRight, Github, Languages, Linkedin, Mail, Rocket } from 'lucide-react';
+import { apps, site, studio } from '@/lib/site';
 import { Laptop } from '@/components/shared/laptop';
 import { Badge, StatusDot } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -30,7 +30,7 @@ export function Hero() {
             <Reveal>
               <Badge>
                 <StatusDot tone="emerald" className="size-1.5 animate-breathe" />
-                {site.role}
+                Founder of DawnSpar • Mobile app developer
               </Badge>
             </Reveal>
 
@@ -39,51 +39,59 @@ export function Hero() {
                 <span className="relative block whitespace-nowrap text-[clamp(2.4rem,4.9vw,3.95rem)] font-extrabold leading-none -tracking-[0.05em] text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-[linear-gradient(90deg,rgba(79,125,249,0.75),rgba(139,92,246,0.35)_45%,transparent_80%)]">
                   Salim Elbaye
                 </span>
-                <span className="mt-5 block max-w-[27ch] text-[clamp(1.2rem,2vw,1.62rem)] font-semibold leading-[1.3] -tracking-[0.03em]">
-                  Building <span className="headline-gradient">AI SaaS, browser extensions and automation systems</span>.
+                <span className="mt-5 block max-w-[25ch] text-[clamp(1.2rem,2vw,1.62rem)] font-semibold leading-[1.3] -tracking-[0.03em]">
+                  Mobile apps built with{' '}
+                  <span className="headline-gradient">an athlete&apos;s discipline and a military standard</span>.
                 </span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.12}>
-              <p className="mt-6 max-w-[60ch] text-[clamp(1rem,1.35vw,1.14rem)] leading-[1.68] text-ink-muted">
-                {site.description}
+              <p className="mt-6 max-w-[54ch] text-[clamp(1rem,1.35vw,1.14rem)] leading-[1.68] text-ink-muted">
+                I design, build and publish my own mobile apps — AI-assisted, and with a cybersecurity certification
+                behind how I treat what users trust me with. Two boxing training apps are live on Google Play.
               </p>
             </Reveal>
 
             <Reveal delay={0.18}>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/#work" className={buttonVariants()}>
-                  View Projects <ArrowRight />
+                <Link href="/#apps" className={buttonVariants()}>
+                  See the apps <ArrowRight />
                 </Link>
-                <Link href="/#resume" className={buttonVariants({ variant: 'ghost' })}>
-                  <Download /> Resume
-                </Link>
+                <a
+                  href={studio.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={buttonVariants({ variant: 'ghost' })}
+                >
+                  Visit DawnSpar <ArrowUpRight />
+                </a>
               </div>
             </Reveal>
 
             <Reveal delay={0.24}>
               <div className="mt-[26px] flex flex-wrap items-center gap-2 border-t border-line pt-[22px]">
                 <span className="mb-0.5 w-full font-mono text-[10px] uppercase tracking-label text-ink-dim">
-                  Currently building
+                  Published on Google Play
                 </span>
-                {currentlyBuilding.map((item) => (
-                  <span
-                    key={item.label}
-                    className="inline-flex items-center gap-[7px] rounded-full border border-line bg-[rgba(148,163,184,0.04)] px-3 py-1.5 text-[12.5px] text-ink-muted transition-colors duration-300 hover:border-[rgba(148,163,184,0.28)] hover:bg-[rgba(148,163,184,0.08)] hover:text-ink"
+                {apps.map((app) => (
+                  <Link
+                    key={app.slug}
+                    href={`/#${app.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-[rgba(148,163,184,0.04)] py-1 pl-1 pr-3.5 text-[12.5px] text-ink-muted transition-colors duration-300 hover:border-[rgba(148,163,184,0.28)] hover:bg-[rgba(148,163,184,0.08)] hover:text-ink"
                   >
-                    <StatusDot tone={item.tone} />
-                    {item.label}
-                  </span>
+                    <Image src={app.icon} alt="" width={24} height={24} className="size-6 rounded-full" />
+                    {app.shortName}
+                  </Link>
                 ))}
               </div>
 
               <div className="mt-[22px] flex flex-wrap items-center gap-x-[18px] gap-y-2 text-[13px] text-ink-dim">
                 <span className="inline-flex items-center gap-[7px]">
-                  <Clock className="size-3.5" /> Replies within 24 hours
+                  <Rocket className="size-3.5" /> Founder, {studio.name}
                 </span>
                 <span className="inline-flex items-center gap-[7px]">
-                  <Globe className="size-3.5" /> {site.positioning}
+                  <Languages className="size-3.5" /> Arabic · French · English
                 </span>
                 {socials.map(({ href, label, Icon }) => (
                   <a
@@ -108,7 +116,7 @@ export function Hero() {
       <Reveal className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[56%] max-w-[900px] max-lg:relative max-lg:mx-auto max-lg:mt-10 max-lg:w-full max-lg:max-w-[520px] max-lg:px-6">
         <Image
           src={site.portrait}
-          alt={`${site.name}, software engineer working on AI automation and cybersecurity`}
+          alt={`${site.name}, mobile app developer and founder of DawnSpar`}
           width={900}
           height={1106}
           preload
