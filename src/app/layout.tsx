@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
-import { site } from '@/lib/site';
+import { site, verification } from '@/lib/site';
 import './globals.css';
 
 const inter = Inter({
@@ -63,6 +63,12 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.role}`,
     description: site.description,
     images: [site.ogImage],
+  },
+  // Search engine ownership tags. Empty codes are dropped, so no blank tag ships.
+  verification: {
+    google: verification.google || undefined,
+    yandex: verification.yandex || undefined,
+    other: verification.bing ? { 'msvalidate.01': verification.bing } : undefined,
   },
   robots: {
     index: true,

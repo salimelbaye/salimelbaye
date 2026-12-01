@@ -27,6 +27,21 @@ export const site = {
   },
 } as const;
 
+/**
+ * Ownership codes for search engine webmaster tools. Each console shows a
+ * meta tag when the site is added with the "HTML tag" method; paste only the
+ * value of its `content` attribute here. An empty string renders no tag.
+ * These codes are public by design: they appear in the page source.
+ */
+export const verification = {
+  /** Google Search Console → <meta name="google-site-verification" …> */
+  google: 'esHvWrDY4xLsZubYNIi6sI5aPmzU5ZM9Op8M3BJSReU',
+  /** Bing Webmaster Tools → <meta name="msvalidate.01" …> */
+  bing: 'B462BB4759C65A1D67FCDE13CDDCE5BB',
+  /** Yandex Webmaster → <meta name="yandex-verification" …> */
+  yandex: '3deafb345a6c2241',
+} as const;
+
 export const nav = [
   { label: 'Apps', href: '/#apps' },
   { label: 'DawnSpar', href: '/#dawnspar' },
