@@ -133,15 +133,13 @@ export const apps: App[] = [
 ];
 
 /**
- * Every public privacy policy on this domain, including apps that are not
- * showcased above. These URLs are registered in Google Play Console, so they
- * must keep resolving. The Boxing Coach and Boxer AI pages are served by their
- * own path-scoped Workers, not by this app.
+ * Every public privacy policy on this domain. These URLs are registered in
+ * Google Play Console, so they must keep resolving. Both pages are served by
+ * their own path-scoped Workers, not by this app.
  */
 export const privacyPolicies = [
   { name: 'Boxer AI', url: '/boxer-ai-privacy/' },
   { name: 'Boxing Coach: Home Training', url: '/boxing-coach-privacy/' },
-  { name: 'AI Workout Planner', url: '/home-workout-privacy-policy' },
 ] as const;
 
 /* ────────────────────────────────────────────────────────────

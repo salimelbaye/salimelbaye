@@ -45,7 +45,6 @@ Everything on salimelbaye.com is served from the root; there is no locale or
 | URL | Served by |
 | --- | --- |
 | `/` | this app (`src/app/(site)/page.tsx`) |
-| `/home-workout-privacy-policy` | this app, registered in Google Play |
 | `/boxing-coach-privacy/` | Worker `boxing-coach-privacy-router` (`Projects/boxing-coach-privacy`) |
 | `/boxer-ai-privacy/` | Worker `boxer-ai-privacy` (`Projects/boxer-ai-privacy`) |
 | `/app-ads.txt` | `public/app-ads.txt`, static asset, `text/plain` |
