@@ -1,32 +1,30 @@
 import { Hero } from '@/components/sections/hero';
-import { Achievements } from '@/components/sections/achievements';
-import { Flagship } from '@/components/sections/flagship';
-import { Projects } from '@/components/sections/projects';
+import { Identity } from '@/components/sections/identity';
 import { Apps } from '@/components/sections/apps';
-import { GitHubActivity } from '@/components/sections/github';
+import { Studio } from '@/components/sections/studio';
+import { Focus } from '@/components/sections/focus';
 import { Journey } from '@/components/sections/journey';
-import { Notes } from '@/components/sections/notes';
-import { Resume } from '@/components/sections/resume';
+import { GitHubActivity } from '@/components/sections/github';
+import { Credentials } from '@/components/sections/credentials';
 import { Contact } from '@/components/sections/contact';
-import { appsSchema, projectsSchema } from '@/lib/schema';
+import { appsSchema } from '@/lib/schema';
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Achievements />
-      <Flagship />
-      <Projects />
+      <Identity />
       <Apps />
-      <GitHubActivity />
+      <Studio />
+      <Focus />
       <Journey />
-      <Notes />
-      <Resume />
+      <GitHubActivity />
+      <Credentials />
       <Contact />
       <script
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([projectsSchema, appsSchema]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appsSchema) }}
       />
     </>
   );

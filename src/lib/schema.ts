@@ -1,6 +1,13 @@
-import { site, projects, apps } from './site';
+import { site, apps, studio, credentials } from './site';
 
-/** Schema.org structured data — rendered as JSON-LD in the root layout. */
+/** Schema.org structured data — rendered as JSON-LD in the layout and the homepage. */
+
+const studioRef = {
+  '@type': 'Organization',
+  '@id': `${studio.url}/#organization`,
+  name: studio.name,
+  url: studio.url,
+};
 
 export const personSchema = {
   '@context': 'https://schema.org',
@@ -10,18 +17,19 @@ export const personSchema = {
   url: site.url,
   image: `${site.url}${site.portrait}`,
   email: site.email,
-  jobTitle: site.role,
+  jobTitle: 'Mobile app developer and founder of DawnSpar',
   description: site.description,
+  worksFor: studioRef,
   knowsAbout: [
-    'Software engineering',
-    'SaaS product development',
-    'AI automation',
-    'Web scraping and data platforms',
-    'Browser extensions',
-    'Next.js',
-    'TypeScript',
+    'Mobile app development',
+    'Android apps',
+    'AI-assisted software development',
+    'Cybersecurity',
+    'Flutter',
+    'App publishing on Google Play',
   ],
-  sameAs: [site.social.github, site.social.linkedin],
+  knowsLanguage: credentials.languages.map((l) => l.name),
+  sameAs: [site.social.github, site.social.linkedin, studio.url],
   address: { '@type': 'PostalAddress', addressCountry: 'MA' },
 };
 
@@ -36,27 +44,11 @@ export const websiteSchema = {
   inLanguage: 'en',
 };
 
-export const projectsSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Featured projects',
-  itemListElement: projects.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'SoftwareApplication',
-      name: p.title,
-      description: p.summary,
-      applicationCategory: 'BusinessApplication',
-      author: { '@id': `${site.url}/#person` },
-    },
-  })),
-};
-
+/** No ratings or download counts: the store listings publish none worth quoting. */
 export const appsSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Mobile apps',
+  name: 'Published mobile apps',
   itemListElement: apps.map((a, i) => ({
     '@type': 'ListItem',
     position: i + 1,
@@ -65,8 +57,12 @@ export const appsSchema = {
       name: a.name,
       description: a.summary,
       operatingSystem: a.platform,
-      applicationCategory: 'HealthApplication',
+      applicationCategory: 'SportsApplication',
+      url: a.storeUrl,
+      installUrl: a.storeUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       author: { '@id': `${site.url}/#person` },
+      publisher: studioRef,
     },
   })),
 };

@@ -1,35 +1,38 @@
-import { BarChart3, Check, Download, LayoutGrid, MapPin, Search, Settings } from 'lucide-react';
+import Image from 'next/image';
+import { Bot, Check, LayoutGrid, ShieldCheck, Smartphone, Store } from 'lucide-react';
+import { apps } from '@/lib/site';
 
-const ROWS = [
-  ['Zahnarztpraxis Mitte', '+49 30 285…', '4.8'],
-  ['Dental Clinic Prenzlauer', '+49 30 440…', '4.6'],
-  ['Praxis Dr. Neumann', '+49 30 617…', '4.9'],
-  ['Kreuzberg Zahnmedizin', '+49 30 693…', '4.4'],
-  ['Smile Studio Charlottenburg', '+49 30 318…', '4.7'],
-] as const;
+const PIPELINE = ['Design', 'AI-assisted build', 'Security check', 'Published'] as const;
 
-const Verified = () => (
+const Live = () => (
   <span className="vbadge">
-    <Check strokeWidth={3.4} /> Verified
+    <Check strokeWidth={3.4} /> Live
   </span>
 );
 
 /**
- * The flagship product as live DOM rather than a screenshot: sharp at any density,
- * weighs nothing, and never goes stale when the real UI changes. Sizing comes from
- * the `--u` container unit in globals.css, so it scales with the laptop.
+ * What is on Salim's screen: the DawnSpar studio console. Drawn as live DOM
+ * rather than a screenshot — sharp at any density, weighs nothing, and reads
+ * its two rows from the same `apps` data as the rest of the page, so it cannot
+ * drift from it. Sizing comes from the `--u` container unit in globals.css, so
+ * it scales with the laptop.
+ *
+ * Everything shown is a fact about the published apps. The pipeline and the
+ * terminal illustrate how the work is done; they carry no figures.
  */
 export function Dashboard() {
   return (
     <div
       className="dash"
       role="img"
-      aria-label="Google Maps Data Platform dashboard: 2,481 verified business records collected for dentists in Berlin, ready to export"
+      aria-label={`DawnSpar studio console showing ${apps.length} apps live on Google Play: ${apps
+        .map((a) => a.name)
+        .join(' and ')}`}
     >
       <nav className="drail" aria-hidden>
         <span className="logo">SE</span>
-        {[LayoutGrid, MapPin, BarChart3, Settings].map((Icon, i) => (
-          <i key={i} className={i === 0 ? 'on' : undefined}>
+        {[LayoutGrid, Smartphone, ShieldCheck, Bot].map((Icon, i) => (
+          <i key={i} className={i === 1 ? 'on' : undefined}>
             <Icon />
           </i>
         ))}
@@ -38,12 +41,12 @@ export function Dashboard() {
       <div className="dmain">
         <div className="dtop">
           <span className="dsearch">
-            <Search />
-            Dentists · Berlin, DE
-            <em>⌘K</em>
+            <Smartphone />
+            DawnSpar · Apps
+            <em>studio</em>
           </span>
           <span className="dexport">
-            <Download /> Export
+            <Store /> Google Play
           </span>
           <span className="davatar">SE</span>
         </div>
@@ -51,56 +54,68 @@ export function Dashboard() {
         <div className="dbody">
           <div className="dkpis">
             <div className="dkpi">
-              <div className="kt">Records</div>
-              <div className="kv">2,481</div>
-              <svg className="spark" viewBox="0 0 60 14" preserveAspectRatio="none" aria-hidden>
-                <path d="M0 12 L10 10 L20 11 L30 7 L40 8 L50 4 L60 2 L60 14 L0 14 Z" fill="rgba(79,125,249,.16)" />
-                <path d="M0 12 L10 10 L20 11 L30 7 L40 8 L50 4 L60 2" fill="none" stroke="#4F7DF9" strokeWidth={1.4} strokeLinecap="round" />
-              </svg>
+              <div className="kt">Apps live</div>
+              <div className="kv">{apps.length}</div>
+              <div className="kd">Google Play</div>
             </div>
             <div className="dkpi">
-              <div className="kt">Verified</div>
-              <div className="kv">98%</div>
-              <div className="kd">▲ 4.2% this run</div>
+              <div className="kt">Platform</div>
+              <div className="kv">Android</div>
+              <div className="kd">Sports category</div>
             </div>
             <div className="dkpi">
-              <div className="kt">Runtime</div>
-              <div className="kv">4m 12s</div>
-              <div className="kd">▲ 12× faster</div>
+              <div className="kt">Sign-up</div>
+              <div className="kv">None</div>
+              <div className="kd">No account needed</div>
             </div>
-          </div>
-
-          <div className="dprog">
-            <span className="pl">
-              <span>Collecting listings</span>
-              <span>2,481 / 3,000</span>
-            </span>
-            <span className="dtrack">
-              <i />
-            </span>
           </div>
 
           <div className="dtable">
             <div className="dhead">
-              <span>Business</span>
-              <span>Phone</span>
-              <span>Rating</span>
+              <span>App</span>
+              <span>Platform</span>
+              <span>Price</span>
               <span>Status</span>
             </div>
-            {ROWS.map(([name, phone, rating]) => (
-              <div key={name} className="drow">
-                <b>{name}</b>
-                <span>{phone}</span>
-                <span className="stars">{rating}</span>
-                <Verified />
+            {apps.map((app) => (
+              <div key={app.slug} className="drow">
+                <span className="dapp">
+                  <Image src={app.icon} alt="" width={64} height={64} />
+                  <span>
+                    <b>{app.name}</b>
+                    <small>{app.packageId}</small>
+                  </span>
+                </span>
+                <span>{app.platform}</span>
+                <span>Free</span>
+                <Live />
               </div>
             ))}
           </div>
 
+          <div className="dpipe">
+            {PIPELINE.map((step) => (
+              <span key={step}>
+                <Check strokeWidth={3.2} />
+                {step}
+              </span>
+            ))}
+          </div>
+
+          <div className="dterm">
+            <p>
+              <i>~/boxer-ai</i> <b>$</b> flutter build appbundle --release
+            </p>
+            <p className="ok">✓ Built app-release.aab</p>
+            <p>
+              <i>~/boxer-ai</i> <b>$</b> <span className="caret" />
+            </p>
+          </div>
+
           <div className="dfoot">
-            <span>12 fields per record · deduped</span>
+            <span>dawnspar.com</span>
             <span className="dsync">
-              <i /> Synced 2 min ago
+              <i /> Live on Google Play
             </span>
           </div>
         </div>

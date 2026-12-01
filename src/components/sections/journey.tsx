@@ -26,14 +26,14 @@ export function Journey() {
               My Journey
             </h2>
             <p className="mt-4 max-w-[60ch] text-[1.02rem] leading-[1.68] text-ink-muted">
-              From discipline to building software.
+              From discipline to shipping mobile apps.
             </p>
             <p className="mt-6 border-l-2 border-[rgba(79,125,249,0.4)] py-0.5 pl-5 text-[14.5px] leading-[1.7] text-ink-muted">
               The through-line isn&apos;t code. It&apos;s showing up every day for something that only pays off later —
               first in uniform, then in training, now in products.
             </p>
-            <Link href="/#resume" className={cn(buttonVariants({ variant: 'ghost' }), 'mt-7')}>
-              View resume <ArrowRight />
+            <Link href="/#credentials" className={cn(buttonVariants({ variant: 'ghost' }), 'mt-7')}>
+              View credentials <ArrowRight />
             </Link>
           </div>
         </Reveal>

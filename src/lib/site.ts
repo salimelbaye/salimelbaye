@@ -1,21 +1,23 @@
 import type { LucideIcon } from 'lucide-react';
-import { ShieldCheck, Activity, Code2, Zap, Rocket } from 'lucide-react';
+import { Activity, Bot, Medal, Rocket, ShieldCheck, Smartphone, TrendingUp } from 'lucide-react';
 
 /**
  * Single source of truth for every piece of content on the site.
  * Edit here, not in components — sections read from these arrays.
+ *
+ * Rule for this file: nothing invented. No statistics, ratings, download
+ * counts, employers, dates or certificate names that Salim has not supplied.
  */
 
 export const site = {
   name: 'Salim Elbaye',
-  role: 'Software Engineer • AI Automation • Cybersecurity',
-  tagline: 'Building AI SaaS, browser extensions and automation systems.',
+  role: 'Mobile App Developer • Founder of DawnSpar • Cybersecurity',
+  tagline: "Mobile apps built with an athlete's discipline and a military standard.",
   url: 'https://salimelbaye.com',
   email: 'contact@salimelbaye.com',
   locale: 'en_US',
-  positioning: 'Available for international collaboration',
   description:
-    'I turn repetitive business work into software that runs without anyone watching it — data platforms that have processed 100,000+ business records, Chrome extensions people open every morning, and AI workflows that answer customers at 3am.',
+    'Independent mobile app developer and founder of DawnSpar. I design, build and publish my own apps with AI-assisted development and a cybersecurity certification behind how I treat what users trust me with. Two boxing training apps are live on Google Play.',
   ogImage: '/og.png',
   portrait: '/salim-elbaye.jpg',
   social: {
@@ -26,262 +28,248 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: 'Work', href: '/#work' },
   { label: 'Apps', href: '/#apps' },
-  { label: 'Code', href: '/#code' },
+  { label: 'DawnSpar', href: '/#dawnspar' },
+  { label: 'Focus', href: '/#focus' },
   { label: 'Journey', href: '/#about' },
-  { label: 'Notes', href: '/#notes' },
-  { label: 'Resume', href: '/#resume' },
+  { label: 'Code', href: '/#code' },
+  { label: 'Credentials', href: '/#credentials' },
   { label: 'Contact', href: '/#contact' },
 ] as const;
 
-export const currentlyBuilding = [
-  { label: 'Maps Data Platform', tone: 'blue' },
-  { label: 'AI Domain Discovery', tone: 'purple' },
-  { label: 'WhatsApp Automation', tone: 'emerald' },
-] as const;
+/* ────────────────────────────────────────────────────────────
+   Identity — the five things that describe Salim, in his words
+   ──────────────────────────────────────────────────────────── */
 
-export type Stat = { value: number; suffix: string; label: string; sub: string };
+export type Pillar = { title: string; line: string; icon: LucideIcon };
 
-/** TODO(salim): replace every figure below with your real, defensible numbers. */
-export const stats: Stat[] = [
-  { value: 100, suffix: 'K+', label: 'Business records', sub: 'Processed' },
-  { value: 5, suffix: '', label: 'SaaS products', sub: 'Built & shipped' },
-  { value: 3, suffix: '', label: 'AI automations', sub: 'In production' },
-  { value: 2, suffix: '', label: 'Chrome extensions', sub: 'Published' },
-  { value: 6, suffix: '+', label: 'Years building', sub: 'Since 2019' },
+export const pillars: Pillar[] = [
+  { title: 'Athlete', line: 'Sport and physical training came first.', icon: Activity },
+  { title: 'Military experience', line: 'A standard to meet, and a job to finish.', icon: Medal },
+  { title: 'Cybersecurity certified', line: 'Security is part of the build, not a patch.', icon: ShieldCheck },
+  { title: 'AI-assisted developer', line: 'Vibe coding, with my name on every release.', icon: Bot },
+  { title: 'Founder of DawnSpar', line: 'My own products, from idea to store listing.', icon: Rocket },
 ];
 
-export type Project = {
-  slug: string;
-  kicker: string;
-  title: string;
-  summary: string;
-  chips: string[];
-  tone: 'blue' | 'purple' | 'emerald';
-  featured?: boolean;
-};
-
-export const projects: Project[] = [
-  {
-    slug: 'google-maps-data-platform',
-    kicker: 'Data platform',
-    title: 'Google Maps Data Platform',
-    summary:
-      "Turns any city and category into a clean, verified list of businesses — names, phones, sites, ratings and coordinates. Built for sales teams who need real leads instead of scraped noise.",
-    chips: ['100K+ records', '40+ countries', 'Dedupe & enrich', 'CSV / JSON / API'],
-    tone: 'blue',
-    featured: true,
-  },
-  {
-    slug: 'ai-domain-discovery',
-    kicker: 'AI product',
-    title: 'AI Domain Discovery',
-    summary:
-      'Scores available domains on brandability, length and market signals — 500 names swept in under three seconds.',
-    chips: ['LLM scoring', 'Live availability', 'Bulk export'],
-    tone: 'purple',
-  },
-  {
-    slug: 'whatsapp-automation',
-    kicker: 'Automation',
-    title: 'WhatsApp Automation',
-    summary:
-      'Answers routine customer messages around the clock, escalates the rest with full context, and logs every thread to the CRM.',
-    chips: ['24/7 replies', 'Lead routing', 'CRM sync'],
-    tone: 'emerald',
-  },
-];
+/* ────────────────────────────────────────────────────────────
+   Published apps
+   ──────────────────────────────────────────────────────────── */
 
 export type App = {
+  slug: string;
+  /** Exact Google Play store name. */
   name: string;
+  shortName: string;
   packageId: string;
   platform: string;
+  category: string;
+  tagline: string;
   summary: string;
+  features: string[];
+  /** Short facts taken from the store listing. */
+  facts: string[];
+  icon: string;
+  screen: string;
+  screenAlt: string;
+  storeUrl: string;
+  /** The app's page on dawnspar.com. */
+  studioUrl: string;
   privacyUrl: string;
 };
 
 /**
- * Mobile apps. Each privacyUrl is the public policy URL given to Google Play
- * Console, so change one only together with the store listing. The Boxing
- * Coach and Boxer AI pages are served by their own path-scoped Workers
- * (Projects/boxing-coach-privacy, Projects/boxer-ai-privacy), not by this app.
+ * The two published apps. Every line here matches the public Google Play
+ * listing or the app's own page on dawnspar.com — keep it that way. Each
+ * privacyUrl is the public policy URL registered in Google Play Console, so
+ * change one only together with the store listing.
  */
 export const apps: App[] = [
   {
-    name: 'AI Workout Planner',
-    packageId: 'com.home.workout.planner',
-    platform: 'Android',
-    summary: 'Guided bodyweight workouts you can do at home with no equipment. No account, no sign-up.',
-    privacyUrl: '/home-workout-privacy-policy',
-  },
-  {
-    name: 'Boxing Coach: Home Training',
-    packageId: 'com.boxing.coach.hometraining',
-    platform: 'Android',
-    summary: 'Boxing training at home with no equipment. Works fully offline and collects no data.',
-    privacyUrl: '/boxing-coach-privacy/',
-  },
-  {
-    name: 'Boxer AI',
+    slug: 'boxer-ai',
+    name: 'Boxing Workout: Boxer AI',
+    shortName: 'Boxer AI',
     packageId: 'com.boxerai.boxingworkout',
     platform: 'Android',
-    summary: 'Shadow-boxing workouts called by a coach. Camera pictures are analysed on the phone and never leave it.',
+    category: 'Sports',
+    tagline: 'Shadowboxing with a phone camera that counts your punches.',
+    summary:
+      'Boxing workouts, training challenges and camera-based shadowboxing at home. In supported sessions the phone camera recognises your punches as you throw them — and the camera pictures are analysed on the phone and never leave it.',
+    features: [
+      'Camera-based punch recognition in supported sessions',
+      'Workouts, challenges and drills at your own pace',
+      'Session history and performance records',
+    ],
+    facts: ['Android', 'Free', 'Contains ads', 'No account'],
+    icon: '/apps/boxer-ai-icon.png',
+    screen: '/apps/boxer-ai-screen.webp',
+    screenAlt: 'Boxer AI session screen: the camera tracks a boxer and shows punch count, combo and time',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.boxerai.boxingworkout',
+    studioUrl: 'https://dawnspar.com/apps/boxer-ai/',
     privacyUrl: '/boxer-ai-privacy/',
   },
+  {
+    slug: 'boxing-coach',
+    name: 'Boxing Coach: Home Training',
+    shortName: 'Boxing Coach',
+    packageId: 'com.boxing.coach.hometraining',
+    platform: 'Android',
+    category: 'Sports',
+    tagline: 'A structured boxing coach for training at home.',
+    summary:
+      'Round-by-round boxing workouts by level and goal — fundamentals, conditioning, speed and endurance — with combinations, reaction training and progress tracking. No equipment needed.',
+    features: [
+      'Structured workouts, round by round',
+      'Combos, defense, footwork and HIIT quick sessions',
+      'Reaction training, challenges and progress tracking',
+    ],
+    facts: ['Android', 'Free', 'Contains ads', 'No account'],
+    icon: '/apps/boxing-coach-icon.png',
+    screen: '/apps/boxing-coach-screen.webp',
+    screenAlt: 'Boxing Coach start screen: a boxer holding focus mitts above a Start Training button',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.boxing.coach.hometraining',
+    studioUrl: 'https://dawnspar.com/apps/boxing-coach/',
+    privacyUrl: '/boxing-coach-privacy/',
+  },
 ];
+
+/**
+ * Every public privacy policy on this domain, including apps that are not
+ * showcased above. These URLs are registered in Google Play Console, so they
+ * must keep resolving. The Boxing Coach and Boxer AI pages are served by their
+ * own path-scoped Workers, not by this app.
+ */
+export const privacyPolicies = [
+  { name: 'Boxer AI', url: '/boxer-ai-privacy/' },
+  { name: 'Boxing Coach: Home Training', url: '/boxing-coach-privacy/' },
+  { name: 'AI Workout Planner', url: '/home-workout-privacy-policy' },
+] as const;
+
+/* ────────────────────────────────────────────────────────────
+   DawnSpar — the studio
+   ──────────────────────────────────────────────────────────── */
+
+export const studio = {
+  name: 'DawnSpar',
+  url: 'https://dawnspar.com',
+  mark: '/dawnspar-mark.png',
+  summary:
+    'DawnSpar is the independent app studio I founded and own. It is the name my apps are published under, and the home of their guides, their support and everything I build next.',
+  /** The three rules DawnSpar publishes on its own About page. */
+  principles: [
+    { title: 'Focused', body: 'Each app does one job well instead of trying to do everything.' },
+    { title: 'Private by design', body: 'No accounts, and your training data stays on your phone.' },
+    { title: 'Honest', body: 'I describe what the apps actually do, and say clearly when an app shows ads.' },
+  ],
+} as const;
+
+/* ────────────────────────────────────────────────────────────
+   Focus — what Salim works on
+   ──────────────────────────────────────────────────────────── */
+
+export type FocusArea = { title: string; body: string; icon: LucideIcon; tone: 'blue' | 'purple' | 'emerald' };
+
+export const focus: FocusArea[] = [
+  {
+    title: 'Mobile app development',
+    body: 'I take an app from the first screen to the store listing, then keep it updated. Design, build, release, support — one person owns all of it.',
+    icon: Smartphone,
+    tone: 'blue',
+  },
+  {
+    title: 'AI-assisted development',
+    body: 'I build with AI coding tools — vibe coding. It lets one developer move at the pace of a small team. The decision about what ships stays mine.',
+    icon: Bot,
+    tone: 'purple',
+  },
+  {
+    title: 'Cybersecurity',
+    body: 'I am cybersecurity certified, and it sets my defaults: no account where none is needed, a clear privacy policy for every app, camera analysis that stays on the device.',
+    icon: ShieldCheck,
+    tone: 'emerald',
+  },
+  {
+    title: 'Growing my own products',
+    body: 'Publishing is the start, not the finish. Store listings, guides and steady iteration are how DawnSpar’s apps reach the people they are built for.',
+    icon: TrendingUp,
+    tone: 'blue',
+  },
+];
+
+/* ────────────────────────────────────────────────────────────
+   Journey
+   ──────────────────────────────────────────────────────────── */
 
 export type Milestone = { title: string; period: string; body: string; icon: LucideIcon };
 
 export const journey: Milestone[] = [
   {
     title: 'Military',
-    period: 'Where it started',
-    body: 'Learned to operate under pressure, follow a standard, and finish what I start. Everything after this borrowed that habit.',
-    icon: ShieldCheck,
+    period: 'Where the standard was set',
+    body: 'Military experience taught me to work to a standard, stay steady under pressure and finish what I start. Everything after this borrowed that habit.',
+    icon: Medal,
   },
   {
     title: 'Athlete',
-    period: 'Same trait, new arena',
-    body: 'Years of training taught me the compounding curve: small work repeated daily beats intensity that quits.',
+    period: 'The long game',
+    body: 'Sport and physical training taught me the compounding curve: small work repeated daily beats intensity that quits.',
     icon: Activity,
   },
   {
-    title: 'Software Engineer',
-    period: 'Learning to ship',
-    body: 'Moved from tutorials to production: TypeScript, React, Next.js, Postgres, and the unglamorous parts — deploys, monitoring, support.',
-    icon: Code2,
+    title: 'Cybersecurity',
+    period: 'Certified',
+    body: 'I trained and certified in cybersecurity, and learned to look at software the way someone trying to break it would.',
+    icon: ShieldCheck,
   },
   {
-    title: 'Automation Developer',
-    period: 'Removing manual work',
-    body: 'Built the scrapers, browser extensions and AI workflows that replaced hours of copy-paste for real teams — and found the market by accident.',
-    icon: Zap,
+    title: 'AI-assisted developer',
+    period: 'How I build',
+    body: 'I made AI-assisted development my way of working. It is how one person takes a mobile app from an idea to a published release.',
+    icon: Bot,
   },
   {
-    title: 'Founder',
+    title: 'Founder of DawnSpar',
     period: 'Now',
-    body: 'I run my own products end to end — first line of code to first paying customer, and every support ticket in between.',
+    body: 'I founded DawnSpar to publish and grow my own mobile apps. Two boxing apps are live on Google Play; the next ones are in training.',
     icon: Rocket,
   },
 ];
 
-/* ────────────────────────────────────────────────────────────
-   v2 content — flagship case study, stack, GitHub, notes, resume
-   ──────────────────────────────────────────────────────────── */
-
-export const flagship = {
-  badge: 'Flagship · Chrome Extension + SaaS',
-  title: 'Google Maps Data Platform',
-  summary:
-    "Turns any city and category into a verified, deduplicated list of businesses — delivered straight into a sales team's CRM. Runs in production today.",
-  stack: ['TypeScript', 'Chrome Extensions', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
-  /** TODO(salim): every impact figure must be replaced with a real, defensible number. */
-  impact: [
-    { icon: 'database', value: 100, suffix: 'K+', label: 'Business records processed' },
-    { icon: 'globe', value: 40, suffix: '+', label: 'Countries covered' },
-    { icon: 'shield', value: 98, suffix: '%', label: 'Deduplication accuracy' },
-    { icon: 'timer', value: 4, suffix: 'min', label: 'To build a 3,000-lead list' },
-  ],
-} as const;
-
 /** GitHub is fetched server-side. Repos need no auth; contributions need a read-only PAT. */
 export const github = {
-  username: 'salimelbaye', // TODO(salim): set your real handle
+  username: 'salimelbaye',
   profileUrl: 'https://github.com/salimelbaye',
   revalidateSeconds: 3600,
 };
 
-export type Note = {
-  slug: string;
-  tag: string;
-  tone: 'blue' | 'purple' | 'emerald';
-  title: string;
-  excerpt: string;
-  metrics: { value: string; label: string }[];
-};
+/* ────────────────────────────────────────────────────────────
+   Credentials
+   ──────────────────────────────────────────────────────────── */
 
-export const notes: Note[] = [
-  {
-    slug: 'deduplicating-business-records',
-    tag: 'Case study',
-    tone: 'blue',
-    title: 'Cutting duplicate business records from 1-in-5 to 1-in-50',
-    excerpt:
-      'Exact string matching failed on the first real dataset. What finally worked was normalising aggressively, then matching on geohash proximity plus name distance rather than on any single field.',
-    metrics: [
-      { value: '-90%', label: 'duplicates' },
-      { value: '100K+', label: 'records tested' },
-    ],
-  },
-  {
-    slug: 'resumable-long-running-jobs',
-    tag: 'Architecture',
-    tone: 'purple',
-    title: 'Making a six-hour scrape survive a dropped connection',
-    excerpt:
-      'Long jobs need to be resumable, not fast. Moving to checkpointed queue workers meant a failure costs the last chunk instead of the whole run — and made concurrency safe to raise.',
-    metrics: [
-      { value: '6h → 4m', label: '3k-record job' },
-      { value: '0', label: 'full restarts' },
-    ],
-  },
-  {
-    slug: 'shipping-a-chrome-mv3-extension',
-    tag: 'Open source',
-    tone: 'emerald',
-    title: "Shipping a Chrome MV3 extension that doesn't get rejected",
-    excerpt:
-      'Manifest V3 killed the patterns most scraping extensions relied on. Notes on service-worker lifecycles, permission scoping, and passing store review the first time.',
-    metrics: [
-      { value: 'MV3', label: 'compliant' },
-      { value: '1st', label: 'review pass' },
-    ],
-  },
-];
+export type Language = { name: string; level: string; /** 1–5, drawn as steps. */ steps: 1 | 2 | 3 | 4 | 5 };
 
-export const resume = {
+export const credentials = {
   /**
-   * TODO(salim): add the PDF to /public and set this to its path, e.g.
-   * '/salim-elbaye-cv.pdf'. While it is null the download button is hidden,
-   * so the page never links to a file that does not exist.
+   * TODO(salim): add the exact certificate name, issuer and year when you
+   * want them shown. Until then the site states only that you are certified.
    */
-  cvUrl: null as string | null,
-  skills: [
-    { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
-    { group: 'Frontend', items: ['React', 'Next.js', 'Tailwind CSS', 'Chrome MV3'] },
-    { group: 'Backend & data', items: ['Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Prisma'] },
-    { group: 'Infrastructure', items: ['Docker', 'Cloudflare', 'Vercel', 'GitHub Actions'] },
-    { group: 'AI', items: ['Claude API', 'OpenAI', 'pgvector', 'n8n'] },
-  ],
-  /** placeholder: true renders a visible dashed marker so nothing fake ever ships silently. */
-  education: [
-    {
-      title: 'Computer Science',
-      subtitle: 'Self-directed, project-based — shipped products as the curriculum',
-      when: '2019 — now',
-      placeholder: true,
-    },
-    {
-      title: '',
-      subtitle: 'Add your formal qualification here',
-      when: '',
-      placeholder: true,
-    },
-  ],
   certifications: [
     {
-      title: '',
-      subtitle: 'Cloud, security or language certificates carry real weight on a German visa file',
-      when: '',
-      placeholder: true,
+      title: 'Cybersecurity certification',
+      detail: 'Certified in cybersecurity.',
     },
   ],
-  /** TODO(salim): confirm your actual CEFR levels before publishing. */
   languages: [
-    { name: 'Arabic', level: 'Native', pct: 100 },
-    { name: 'French', level: 'C1 · fluent', pct: 85 },
-    { name: 'English', level: 'C1 · fluent', pct: 80 },
-    { name: 'German', level: 'A2 · learning', pct: 35 },
+    { name: 'Arabic', level: 'Native', steps: 5 },
+    { name: 'French', level: 'Good', steps: 4 },
+    { name: 'English', level: 'Intermediate', steps: 3 },
+    { name: 'German', level: 'A1', steps: 1 },
+    { name: 'Portuguese', level: 'A1', steps: 1 },
+  ] satisfies Language[],
+  /** Only tools that are visibly in use across Salim's own projects. */
+  toolbox: [
+    { group: 'Mobile', items: ['Flutter', 'Dart', 'Android', 'Google Play'] },
+    { group: 'AI-assisted development', items: ['Claude Code', 'Codex'] },
+    { group: 'Web & hosting', items: ['Next.js', 'TypeScript', 'WordPress', 'Cloudflare'] },
+    { group: 'Workflow', items: ['Git', 'GitHub'] },
   ],
 };

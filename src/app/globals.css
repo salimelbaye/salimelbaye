@@ -95,7 +95,11 @@
 
 /* ---------- the dashboard itself ---------- */
 .dash{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:calc(var(--u)*34) 1fr;
-  --u:0.228cqw;font-size:calc(var(--u)*10);background:radial-gradient(120% 90% at 78% 0%,rgba(79,125,249,.10),transparent 62%)}
+  --u:0.228cqw;font-size:calc(var(--u)*10);background:radial-gradient(120% 90% at 78% 0%,rgba(79,125,249,.10),transparent 62%);
+  /* The palette the rules below read. These were never defined, so the mono
+     labels and muted colours silently fell back to inherited values. */
+  --txt:#EAEEF7;--muted:#94A3B8;--dim:#5D6B85;--emerald:#34D399;--line:rgba(148,163,184,.14);
+  --mono:var(--font-mono),ui-monospace,SFMono-Regular,monospace;color:var(--txt)}
 .drail{border-right:1px solid rgba(148,163,184,.09);display:flex;flex-direction:column;
   align-items:center;gap:calc(var(--u)*5);padding:calc(var(--u)*9) 0;background:rgba(8,12,26,.72)}
 .drail .logo{width:calc(var(--u)*19);height:calc(var(--u)*19);border-radius:calc(var(--u)*6);display:grid;place-items:center;
@@ -117,13 +121,13 @@
 .davatar{width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;flex:none;
   background:linear-gradient(145deg,#3A63E8,#7C5CF0);display:grid;place-items:center;
   font-size:calc(var(--u)*7.5);font-weight:700;color:#fff}
-.dbody{flex:1;padding:calc(var(--u)*8) calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*7);min-height:0;overflow:hidden}
+.dbody{flex:1;padding:calc(var(--u)*8) calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*6);min-height:0;overflow:hidden}
 .dkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*7)}
 .dkpi{border:1px solid rgba(148,163,184,.10);border-radius:calc(var(--u)*9);padding:calc(var(--u)*6) calc(var(--u)*8) calc(var(--u)*5);
   background:linear-gradient(180deg,rgba(148,163,184,.055),rgba(148,163,184,.015))}
 .dkpi .kt{font-family:var(--mono);font-size:calc(var(--u)*7.5);letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
 .dkpi .kv{font-size:calc(var(--u)*13);font-weight:700;letter-spacing:-.035em;line-height:1;margin-top:calc(var(--u)*4)}
-.dkpi .kd{font-size:calc(var(--u)*7.5);color:var(--emerald);margin-top:calc(var(--u)*3);display:flex;align-items:center;gap:calc(var(--u)*3)}
+.dkpi .kd{font-size:calc(var(--u)*7.5);color:var(--muted);margin-top:calc(var(--u)*4);display:flex;align-items:center;gap:calc(var(--u)*3)}
 .dkpi svg.spark{display:block;width:100%;height:11px;margin-top:calc(var(--u)*3)}
 .dprog{display:flex;flex-direction:column;gap:calc(var(--u)*4)}
 .dprog .pl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:calc(var(--u)*8);color:var(--muted)}
@@ -131,7 +135,7 @@
 .dtrack i{display:block;height:100%;border-radius:calc(var(--u)*99);width:83%;
   background:linear-gradient(90deg,#4F7DF9,#22D3A6);box-shadow:0 0 calc(var(--u)*10) rgba(79,125,249,.55)}
 .dtable{border:1px solid rgba(148,163,184,.10);border-radius:calc(var(--u)*9);overflow:hidden;background:rgba(148,163,184,.02)}
-.dhead,.drow{display:grid;grid-template-columns:1.55fr .8fr .45fr .78fr;gap:calc(var(--u)*6);align-items:center;padding:calc(var(--u)*4.5) calc(var(--u)*9);white-space:nowrap}
+.dhead,.drow{display:grid;grid-template-columns:2.35fr .7fr .5fr .62fr;gap:calc(var(--u)*6);align-items:center;padding:calc(var(--u)*4) calc(var(--u)*9);white-space:nowrap}
 .dhead{background:rgba(148,163,184,.05);font-family:var(--mono);font-size:calc(var(--u)*7.5);letter-spacing:.12em;
   text-transform:uppercase;color:var(--dim)}
 .drow{border-top:1px solid rgba(148,163,184,.065);font-size:calc(var(--u)*9);color:var(--muted)}
@@ -140,10 +144,33 @@
   border:1px solid rgba(16,185,129,.28);background:rgba(16,185,129,.11);color:#6EE7B7;
   font-family:var(--mono);font-size:calc(var(--u)*7);letter-spacing:.04em;white-space:nowrap}
 .vbadge svg{width:calc(var(--u)*7);height:calc(var(--u)*7)}
-.stars{color:#F5C462;letter-spacing:calc(var(--u)*-.5)}
+/* App cell: store icon, store name, package id. */
+.dapp{display:flex;align-items:center;gap:calc(var(--u)*7);min-width:0}
+.dapp img{width:calc(var(--u)*19);height:calc(var(--u)*19);border-radius:calc(var(--u)*6);flex:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.dapp>span{display:flex;flex-direction:column;gap:calc(var(--u)*1.5);min-width:0}
+.dapp small{font-family:var(--mono);font-size:calc(var(--u)*7);color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+
+/* Release pipeline: four checked steps joined by a rule. */
+.dpipe{display:flex;align-items:center;gap:calc(var(--u)*5)}
+.dpipe span{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*4);
+  height:calc(var(--u)*19);border-radius:calc(var(--u)*7);border:1px solid rgba(148,163,184,.12);
+  background:rgba(148,163,184,.04);font-size:calc(var(--u)*8);color:var(--muted);white-space:nowrap}
+.dpipe span svg{width:calc(var(--u)*8);height:calc(var(--u)*8);color:var(--emerald);flex:none}
+.dpipe span:last-child{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.1);color:#6EE7B7}
+
+/* Terminal. */
+.dterm{border:1px solid rgba(148,163,184,.10);border-radius:calc(var(--u)*9);background:rgba(3,6,16,.72);
+  padding:calc(var(--u)*5.5) calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*2.5);
+  font-family:var(--mono);font-size:calc(var(--u)*8.2);line-height:1.35;color:var(--txt);white-space:nowrap;overflow:hidden}
+.dterm i{font-style:normal;color:#7C9BFF}
+.dterm b{font-weight:500;color:var(--dim)}
+.dterm .ok{color:var(--emerald)}
+.dterm .caret{display:inline-block;width:calc(var(--u)*4.5);height:calc(var(--u)*9);vertical-align:text-bottom;
+  background:#9EC0FF;animation:breathe 1.3s steps(2,jump-none) infinite}
 
 .dfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;
-  padding-top:calc(var(--u)*7);border-top:1px solid rgba(148,163,184,.08);
+  padding-top:calc(var(--u)*5.5);border-top:1px solid rgba(148,163,184,.08);
   font-family:var(--mono);font-size:calc(var(--u)*7.6);color:var(--dim)}
 .dsync{display:inline-flex;align-items:center;gap:calc(var(--u)*4)}
 .dsync i{width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:var(--emerald);

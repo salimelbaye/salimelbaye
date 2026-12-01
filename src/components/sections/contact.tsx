@@ -1,6 +1,5 @@
-import Link from 'next/link';
-import { ArrowRight, Clock, Globe, Mail } from 'lucide-react';
-import { site } from '@/lib/site';
+import { ArrowRight, ArrowUpRight, Mail, Rocket, Smartphone } from 'lucide-react';
+import { site, studio } from '@/lib/site';
 import { Section } from '@/components/shared/section';
 import { Reveal } from '@/components/shared/reveal';
 import { buttonVariants } from '@/components/ui/button';
@@ -17,29 +16,34 @@ export function Contact() {
           <div className="relative z-10 flex flex-col items-center gap-5">
             <span className="eyebrow justify-center">Contact</span>
             <h2 className="max-w-[20ch] text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-[1.08] -tracking-[0.035em]">
-              Let&apos;s build something great together.
+              Talk to the person who builds the apps.
             </h2>
             <p className="max-w-[56ch] text-[1.02rem] leading-[1.68] text-ink-muted">
-              Tell me what you&apos;re trying to automate, collect or launch. I reply to every message myself, usually
-              within a day.
+              A question about Boxer AI or Boxing Coach, a partnership, press, or mobile and security work worth
+              comparing notes on — write to me. I read and answer every message myself.
             </p>
             <div className="mt-2 flex flex-wrap justify-center gap-3">
               <a href={site.social.email} className={buttonVariants()}>
-                Get In Touch <ArrowRight />
+                Get in touch <ArrowRight />
               </a>
-              <Link href="/#resume" className={buttonVariants({ variant: 'ghost' })}>
-                View resume
-              </Link>
+              <a
+                href={studio.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={buttonVariants({ variant: 'ghost' })}
+              >
+                Visit DawnSpar <ArrowUpRight />
+              </a>
             </div>
             <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-ink-dim">
               <li className="inline-flex items-center gap-[7px]">
                 <Mail className="size-3.5" /> {site.email}
               </li>
               <li className="inline-flex items-center gap-[7px]">
-                <Globe className="size-3.5" /> {site.positioning}
+                <Rocket className="size-3.5" /> Founder, {studio.name}
               </li>
               <li className="inline-flex items-center gap-[7px]">
-                <Clock className="size-3.5" /> Open to new projects
+                <Smartphone className="size-3.5" /> Two apps live on Google Play
               </li>
             </ul>
           </div>
